@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <circle cx="20" cy="20" r="14" fill="none" stroke="#111" stroke-width="2.5"/>
+  <circle cx="20" cy="20" r="5" fill="#7CFF6B"/>
+  <text x="40" y="26" font-family="Arial, sans-serif" font-size="18" font-weight="900" fill="#111" letter-spacing="-0.5">EBTESAM</text>
+</svg>
