@@ -31,8 +31,15 @@ export function Navbar() {
         className="fixed top-4 inset-x-4 z-50 flex justify-center"
       >
         <nav className="glass rounded-full px-3 py-2 flex items-center gap-1 shadow-lg">
-          <a href="#hero" aria-label="الرئيسية" className="px-3 py-1.5 flex items-center gap-2 group">
-            <img src="/images/logo/Logo1.svg" alt="ابتسام" className="h-6 w-auto transition-transform group-hover:rotate-[8deg] group-hover:scale-105" />
+          <a href="#hero" aria-label="الرئيسية" className="px-2 py-1 flex items-center gap-2 group">
+            <span className="relative flex h-11 items-center overflow-hidden rounded-2xl bg-white/45 px-3 backdrop-blur-md shadow-[0_10px_28px_-14px_oklch(0.14_0.01_260/0.35)] transition-all duration-300 group-hover:bg-white/60">
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#B5DC38]/25 via-transparent to-[#6331FD]/15" />
+              <img
+                src="/images/logo/Logo1.svg"
+                alt="ابتسام"
+                className="relative h-8 w-auto object-contain sm:h-9"
+              />
+            </span>
           </a>
           <div className="hidden lg:flex items-center gap-0.5 mx-2">
             {items.map((i) => (
@@ -71,8 +78,19 @@ export function Navbar() {
             className="fixed inset-0 z-[60] bg-background aurora-bg flex flex-col p-6"
           >
             <div className="flex justify-between items-center">
-              <img src="/images/logo/Logo1.svg" alt="Logo" className="h-7" />
-              <button onClick={() => setOpen(false)} className="p-2 rounded-full glass" aria-label="إغلاق">
+              <span className="relative flex h-11 items-center overflow-hidden rounded-2xl bg-white/45 px-3 backdrop-blur-md shadow-[0_10px_28px_-14px_oklch(0.14_0.01_260/0.35)]">
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#B5DC38]/25 via-transparent to-[#6331FD]/15" />
+                <img
+                  src="/images/logo/Logo1.svg"
+                  alt="ابتسام"
+                  className="relative h-8 w-auto object-contain sm:h-9"
+                />
+              </span>
+              <button
+                onClick={() => setOpen(false)}
+                className="p-2 rounded-full glass"
+                aria-label="إغلاق"
+              >
                 <X size={22} />
               </button>
             </div>
