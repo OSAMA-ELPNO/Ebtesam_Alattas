@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { categories, projects } from "@/data/portfolio";
 
 type Pt = { x: number; y: number };
@@ -340,50 +341,55 @@ export function SelectedWorks() {
         })}
       </div>
 
-      <div
-        ref={popupRef}
-        data-journey-popover
-        onPointerEnter={() => {
-          if (closeTimer.current != null) window.clearTimeout(closeTimer.current);
-        }}
-        onPointerLeave={() => {
-          if (openRef.current != null) hoverClose(openRef.current);
-        }}
-        role="dialog"
-        aria-modal="false"
-        aria-label={lastIdx != null ? `تفاصيل المشروع: ${projects[lastIdx].title}` : undefined}
-        className={`absolute z-30 w-[290px] rounded-2xl border border-[#141414]/10 bg-white p-5 shadow-[0_24px_60px_-24px_rgba(20,20,20,0.3)] transition-opacity duration-200 ${
-          openIdx != null ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
-        }`}
-        style={{ left: -9999, top: 0 }}
-      >
-        <span
-          aria-hidden
-          className="block h-1 w-8 rounded-full bg-gradient-to-r from-[#6633FF] via-[#000000] to-[#B5DC38]"
-        />
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-[#141414]/50">
-            {labelOf(p.category)}
-          </span>
-          <span className="text-[10px] tabular-nums text-[#141414]/40" dir="ltr">
-            {p.year}
-          </span>
-        </div>
-        <h4 className="text-display mt-2 text-lg leading-snug">{p.title}</h4>
-        <p className="mt-1 text-xs text-[#141414]/60">
-          {p.client} · {p.industry}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {p.tools.map((t) => (
+      <AnimatePresence>
+        {openIdx != null && (
+          <motion.div
+            ref={popupRef}
+            data-journey-popover
+            onPointerEnter={() => {
+              if (closeTimer.current != null) window.clearTimeout(closeTimer.current);
+            }}
+            onPointerLeave={() => {
+              if (openRef.current != null) hoverClose(openRef.current);
+            }}
+            role="dialog"
+            aria-modal="false"
+            aria-label={lastIdx != null ? `تفاصيل المشروع: ${projects[lastIdx].title}` : undefined}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="absolute z-30 w-[290px] rounded-2xl border border-[#141414]/10 bg-white p-5 shadow-[0_24px_60px_-24px_rgba(20,20,20,0.3)]"
+          >
             <span
-              key={t}
-              className="rounded-full bg-[#141414]/5 px-2.5 py-1 text-[10px] text-[#141414]/60"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
+              aria-hidden
+              className="block h-1 w-8 rounded-full bg-gradient-to-r from-[#6633FF] via-[#000000] to-[#B5DC38]"
+            />
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#141414]/50">
+                {labelOf(p.category)}
+              </span>
+              <span className="text-[10px] tabular-nums text-[#141414]/40" dir="ltr">
+                {p.year}
+              </span>
+            </div>
+            <h4 className="text-display mt-2 text-lg leading-snug">{p.title}</h4>
+            <p className="mt-1 text-xs text-[#141414]/60">
+              {p.client} · {p.industry}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {p.tools.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full bg-[#141414]/5 px-2.5 py-1 text-[10px] text-[#141414]/60"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
